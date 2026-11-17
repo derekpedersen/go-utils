@@ -9,9 +9,11 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/aws/aws-sdk-go/service/dynamodb"
 	"github.com/aws/aws-sdk-go/service/s3"
 	"github.com/aws/aws-sdk-go/service/s3/s3iface"
 	utilsaws "github.com/derekpedersen/go-utils/aws"
+	"github.com/google/uuid"
 )
 
 type fakeS3 struct {
@@ -69,6 +71,24 @@ func TestDownloadKeyWithContextCancelled(t *testing.T) {
 	cancel()
 	err := utilsaws.DownloadKeyWithContext(ctx, filepath.Join(t.TempDir(), "download.txt"), "remote/key.json", "bucket", fakeS3{body: io.NopCloser(bytes.NewBufferString("payload"))})
 	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("got %v", err)
+	}
+}
+
+func TestInitSessionAndInitDynamoDb(t *testing.T) {
+	utilsaws.InitSession("us-east-1", "", "")
+	if utilsaws.AWS_SESSION == nil {
+		t.Fatal("expected AWS session to be initialized")
+	}
+	utilsaws.InitDynamoDb()
+	if utilsaws.DYNAMO_DB == nil {
+		t.Fatal("expected DynamoDB client to be initialized")
+	}
+}
+
+func TestDynamoDbBatchWriteWithClientRejectsNilClient(t *testing.T) {
+	_, err := utilsaws.DynamoDbBatchWriteWithClient(nil, &dynamodb.BatchWriteItemInput{}, uuid.New())
+	if !errors.Is(err, os.ErrInvalid) {
 		t.Fatalf("got %v", err)
 	}
 }

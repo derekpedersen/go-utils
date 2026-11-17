@@ -24,27 +24,5 @@ The repository intentionally uses AWS SDK v1 for compatibility with the existing
 | time | Context-aware sleep and jittered delay helpers. | [time/README.md](time/README.md) |
 | validate | Lightweight field validation and aggregated validation errors. | [validate/README.md](validate/README.md) |
 
-## Examples
-
-```go
-err := retry.Do(ctx, retry.Config{
-	MaxAttempts: 3,
-	InitialDelay: 100 * time.Millisecond,
-	MaxDelay: 2 * time.Second,
-}, operation)
-```
-
-```go
-checksum := digest.SHA256([]byte("payload"))
-randomValue, err := math.RandomString(16)
-```
-
-```go
-timeout, err := config.Duration("HTTP_TIMEOUT", 5*time.Second)
-if err != nil {
-	return err
-}
-```
-
 I/O and HTTP helpers return operational errors to the caller. HTTP responses outside the 2xx range return a `*http.ResponseError` containing the status code and response body. The legacy `byte.Hash` and `math.Random` functions remain available for compatibility.
 

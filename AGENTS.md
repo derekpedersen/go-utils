@@ -53,10 +53,10 @@ Use the narrowest command that checks the changed behavior; if the change is pac
 	1. `# <package-name>`
 	2. `## Purpose`
 	3. `## Main APIs`
-	4. `## Example`
-	5. `## Links`
+	4. `## Links`
+- In `## Main APIs`, use a markdown table with columns `Name` and `Description / Usage`.
+- In `## Main APIs`, each `Name` cell must link to a unit test file line that demonstrates usage (for example, `some_test.go#L42`).
 - Keep package descriptions concise and operational; avoid long narrative prose.
-- Keep examples minimal and representative of real usage.
 - If a package is added, removed, or renamed, update the root `README.md` package table and links in the same change.
 - If a code change does not require README updates, explicitly state that in the PR/commit description.
 

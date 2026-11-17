@@ -1,3 +1,8 @@
+ci-readme:
+	./.scripts/ci-readme-check.sh
+
+ci-check: ci-readme
+
 test:
 	go test ./... -covermode=count -v -coverprofile cp.out
 
