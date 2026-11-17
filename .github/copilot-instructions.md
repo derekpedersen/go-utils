@@ -8,6 +8,9 @@ This repository contains small, independent Go utility packages. Keep work scope
 - Prefer package-local changes over cross-cutting edits.
 - Keep Go code idiomatic and compatible with the existing API style.
 - Validate with the project test command after changes.
+- Update package README files when code changes affect public API, behavior, usage, config, or examples.
+- Keep package README files in a uniform format: Title, Purpose, Main APIs, Example, Links.
+- Update the root README package table whenever package docs or package structure changes.
 
 ## Common validation
 
