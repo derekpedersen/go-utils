@@ -13,6 +13,13 @@ pipeline {
                 }
             }
         }
+        stage('ci-check') {
+            steps {
+                dir('/root/workspace/go/src/github.com/derekpedersen/go-utils') {
+                    sh 'make ci-check'
+                }
+            }
+        }
         stage('build') {
             steps {
                 dir('/root/workspace/go/src/github.com/derekpedersen/go-utils') {

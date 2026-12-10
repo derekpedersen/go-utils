@@ -23,3 +23,10 @@ func TestRandomRejectsNegativeLength(t *testing.T) {
 		t.Fatalf("got %v", err)
 	}
 }
+
+func TestRandom(t *testing.T) {
+	value := umath.Random()
+	if len(value) != 4 {
+		t.Fatalf("got %q", value)
+	}
+}
